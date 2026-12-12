@@ -10,7 +10,7 @@ env:
   MOD_NAME: Battery Level
   MODRINTH_ID: 'SUO5nSik'
   CURSEFORGE_ID: '1700162'
-  JAVA_VERSION: 21
+  JAVA_VERSION: 25
 
 jobs:
   build-and-release:
