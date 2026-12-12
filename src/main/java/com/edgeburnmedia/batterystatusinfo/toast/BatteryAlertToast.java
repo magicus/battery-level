@@ -9,9 +9,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -47,9 +47,9 @@ public class BatteryAlertToast implements Toast {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor context, Font textRenderer, long startTime) {
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, 0, 1, 160, 32);
+        context.blitSprite(GuiPipeline.TEXTURED, BACKGROUND_TEXTURE, 0, 1, 160, 32);
 
-        context.blit(RenderPipelines.GUI_TEXTURED, iconTexture, 4, 5, 0, 0, 21, 21, 21, 21);
+        context.blit(GuiPipeline.TEXTURED, iconTexture, 4, 5, 0, 0, 21, 21, 21, 21);
         // 4 + 21 + 2 = x of icon texture + width of icon texture + buffer space
         context.text(Minecraft.getInstance().font, getTitle(), 4 + 21 + 2, 7, WHITE_COLOUR, false);
 

@@ -5,7 +5,7 @@ import com.edgeburnmedia.batterystatusinfo.config.BatteryStatusInfoConfig;
 import com.edgeburnmedia.batterystatusinfo.utils.BatteryUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 
@@ -42,40 +42,22 @@ public class BatteryHud {
 
         switch (position) {
             case TOP_LEFT -> {
-                drawContext.blit(RenderPipelines.GUI_TEXTURED, texture, 1, 0, 0, 0, SCALE, SCALE, SCALE, SCALE);
+                drawContext.blit(GuiPipeline.TEXTURED, texture, 1, 0, 0, 0, SCALE, SCALE, SCALE, SCALE);
                 drawContext.text(client.font, text, 23, 7, PERCENT_COLOUR);
             }
             case TOP_RIGHT -> {
                 drawContext.blit(
-                        RenderPipelines.GUI_TEXTURED,
-                        texture,
-                        windowWidth - SCALE - 1,
-                        0,
-                        0,
-                        0,
-                        SCALE,
-                        SCALE,
-                        SCALE,
-                        SCALE);
+                        GuiPipeline.TEXTURED, texture, windowWidth - SCALE - 1, 0, 0, 0, SCALE, SCALE, SCALE, SCALE);
                 drawContext.text(client.font, text, windowWidth - textWidth - 23, 7, PERCENT_COLOUR);
             }
             case BOTTOM_LEFT -> {
                 drawContext.blit(
-                        RenderPipelines.GUI_TEXTURED,
-                        texture,
-                        1,
-                        windowHeight - SCALE - 1,
-                        0,
-                        0,
-                        SCALE,
-                        SCALE,
-                        SCALE,
-                        SCALE);
+                        GuiPipeline.TEXTURED, texture, 1, windowHeight - SCALE - 1, 0, 0, SCALE, SCALE, SCALE, SCALE);
                 drawContext.text(client.font, text, 23, windowHeight - textHeight - 6, PERCENT_COLOUR);
             }
             case BOTTOM_RIGHT -> {
                 drawContext.blit(
-                        RenderPipelines.GUI_TEXTURED,
+                        GuiPipeline.TEXTURED,
                         texture,
                         windowWidth - SCALE - 1,
                         windowHeight - SCALE - 1,

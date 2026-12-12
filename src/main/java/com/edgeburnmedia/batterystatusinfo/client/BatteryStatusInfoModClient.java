@@ -72,7 +72,7 @@ public class BatteryStatusInfoModClient implements ClientModInitializer {
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.BOSS_BAR,
                 Identifier.fromNamespaceAndPath(BatteryStatusInfoMod.MOD_ID, "battery_status_hud"),
-                (drawContext, deltaTracker) -> batteryHud.render(batteryCheckerThread.getBatteryStatus(), drawContext));
+                drawContext -> batteryHud.render(batteryCheckerThread.getBatteryStatus(), drawContext));
 
         // Register debug command
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, dedicated) -> {
